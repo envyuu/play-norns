@@ -6,44 +6,66 @@ A [norns](https://monome.org/docs/norns/) mod that turns a **Polyend Play** into
 - The **15 knobs** control the running script's parameters, with names, values and bars on the Play's display.
 - The encoder, the buttons below the display and the side columns are the norns encoders and keys, plus pages.
 
-It needs the Play to run the custom firmware **[play-envyu](https://github.com/envyuu/play-envyu) 0.3 or later**, which adds *Norns Mode*. Unofficial, not affiliated with Polyend or monome.
+![A Polyend Play next to a norns running bloom: the pads are the grid, the display shows the script's parameters](doc/play-norns.jpg)
+
+## What you need
+
+- A norns or norns shield.
+- A Polyend Play with the custom firmware **[play-envyu](https://github.com/envyuu/play-envyu) 0.3 or later**, which adds *Norns Mode*.
+- A USB data cable between the two.
+
+Unofficial, not affiliated with Polyend or monome.
 
 ## Install
 
-**With internet on the norns:** in [maiden](https://monome.org/docs/norns/maiden/), type
+### 1. Copy the mod to the norns
+
+**With internet on the norns (recommended):** open [maiden](https://monome.org/docs/norns/maiden/) in a browser on the same network (`http://norns.local`) and type this into the command line at the bottom:
 
 ```
 ;install https://github.com/envyuu/play-norns
 ```
 
-**Without internet:** download this repository, put your computer in the norns hotspot (or the same Wi-Fi), then run `bash install_offline.sh`. The default password is `sleep`.
+**Without internet:**
 
-Then on the norns:
+1. On this page, choose **Code > Download ZIP** and unpack it. Rename the folder from `play-norns-main` to `play-norns`, because the folder name becomes the mod name.
+2. Connect your computer to the norns hotspot, or to the same Wi-Fi as the norns.
+3. In a terminal (macOS or Linux), go to the folder and run `bash install_offline.sh`. The default password is `sleep`; nothing appears while you type it.
 
-1. **SYSTEM > MODS > play-norns**: turn E3 to **+**. If **midigrid** is on, turn it to **−**. Never run both, they both take over the grid.
-2. **SYSTEM > RESTART**.
+### 2. Turn it on
 
-After copying new files, always restart with SYSTEM > RESTART instead of pulling the power. If the norns shows *audio engine failed*, restart once more.
+On the norns itself (tap **K1** if a script is on the screen, then go to SYSTEM):
 
-## Use
+![Four norns screens: open SYSTEM > MODS, turn E3 until + appears next to PLAY-NORNS, restart, then a dot marks the loaded mod](doc/norns-steps.png)
+
+If **midigrid** is installed, turn it off in the same list (E3 counterclockwise) before you restart. Both mods take over the grid, so never run them together.
+
+### 3. Connect and play
 
 1. Connect the Play to the norns by USB.
-2. On the Play: menu → **Norns Mode**.
-3. Load any script on the norns. As soon as it runs, the Play shows the parameter page.
+2. On the Play, press the **encoder** to open the menu. Press the **lower button left of the display** until the **envyu** tab is selected, then open **Norns Mode**.
+3. Start any script on the norns. Its parameters appear on the Play's display and the pads become its grid.
 
-| Play | norns |
-|---|---|
-| Pads 16 × 8 | Grid 128 |
-| 15 knobs (3 rows × 5, as on the display) | Parameters of the current page |
-| **Shift** + knob | Fine adjustment |
-| Touch a knob | Highlights its field |
-| Side columns 17 / 18 / 19 | Pages 1–8 / 9–16 / 17–24; existing pages glow, the current one is bright |
-| Buttons left of the display: upper / lower | Previous / next page |
-| Encoder | **E3** |
-| Hold **Fill** + encoder | **E1** |
-| Hold **Patterns** + encoder | **E2** |
-| The 3 buttons below the display | **K1 K2 K3** (holds work too) |
-| **Menu** | Leave Norns Mode |
+To leave Norns Mode, press the encoder again.
+
+### Update
+
+In maiden, open the project manager, find **play-norns** and update it. Without internet, run `install_offline.sh` again from the new download. Then SYSTEM > RESTART.
+
+## Controls
+
+![The Play from above with eight numbered areas, explained in the table below](doc/controls.jpg)
+
+| | Play | norns |
+|---|---|---|
+| 1 | Pads 16 × 8 | Grid 128 |
+| 2 | 15 knobs (3 rows × 5, as on the display) | Parameters of the current page. Touching a knob highlights its field |
+| 3 | Side columns 17 / 18 / 19 | Pages 1–8 / 9–16 / 17–24. Existing pages glow, the current one is bright |
+| 4 | Buttons left of the display: upper / lower | Previous / next page |
+| 5 | Encoder | **E3**. Press it to leave Norns Mode |
+| 6 | Hold **Fill** / **Patterns** + encoder | **E1** / **E2** |
+| 7 | The 3 buttons below the display | **K1 K2 K3** (holds work too) |
+| 8 | Hold **Shift** + knob | Fine adjustment |
 
 Page 1 is always the script. Parameter groups get their own pages. The norns' own groups (LEVELS, REVERB, COMPRESSOR, SOFTCUT, CLOCK, TAPE) come last.
 
@@ -51,7 +73,8 @@ Page 1 is always the script. Parameter groups get their own pages. The norns' ow
 
 - **SYSTEM > MODS > play-norns**, then K3 shows whether the Play is connected and how many pages there are.
 - No grid in a script: check that the Play is in Norns Mode and connected to the norns, not to a computer.
-- Mod files with size 0 after a power cut: install again.
+- The norns shows *audio engine failed* after the restart: SYSTEM > RESTART once more.
+- The mod stopped working after a power cut: the files may be empty, install it again. After copying files, always use SYSTEM > RESTART instead of pulling the power.
 - In maiden, to see what happened:
 
 ```lua
